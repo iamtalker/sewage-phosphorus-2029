@@ -21,19 +21,24 @@ def number(x):
         return None
 
 
-def rows(year):
+def table(year):
+    """(머리글, 줄들)"""
     raw = (HERE / f'work/years/{year}.raw').read_bytes()
     try:
         text = raw.decode('utf-8-sig')
     except UnicodeDecodeError:
         text = raw.decode('cp949', 'replace')
-    table = list(csv.reader(io.StringIO(text.lstrip('\ufeff'))))
-    head = [h.strip() for h in table[0]]
+    head, *body = csv.reader(io.StringIO(text.lstrip('\ufeff')))
+    return [h.strip() for h in head], body
+
+
+def rows(year):
+    head, body = table(year)
     at = lambda p: next(i for i, h in enumerate(head) if re.search(p, h))
     tp = [i for i, h in enumerate(head) if 'T-P' in h]  # 앞이 들어온 물, 뒤가 나간 물
     col = {'sido': at('^시도'), 'gu': at('^시군구|^구군'), 'name': at('시설명'), 'addr': at('소재지'), 'cap': at('^시설용량'),
            'out': at('^방류량'), 'zone': at('지역구분'), 'tp': tp[1]}
-    for r in table[1:]:
+    for r in body:
         d = {k: r[i].strip() for k, i in col.items()}
         z = re.search('[ⅠⅡⅢⅣ]', d['zone'])
         d |= {k: number(d[k]) for k in ('cap', 'out', 'tp')} | {'zone': z[0] if z else ''}

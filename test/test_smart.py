@@ -35,6 +35,11 @@ class Text(unittest.TestCase):
         self.assertEqual(D['far'], [3, 15, 39, 597])
         self.assertEqual((round(D['tn']['diff']), D['tp']['n']), (-7, 7))
 
+    def test_doubt(self):
+        d = D['doubt']
+        self.assertEqual([d[k][:2] for k in ('뽑힌 해 앞 두 해', '앞선 흐름까지', '물이 바뀐 몫을 뺌')], [[17, -4.1], [15, -3.7], [15, -8.2]])
+        self.assertEqual((round(d['물이 바뀐 몫을 뺌'][2], 2), d['water']['정동진'], round(100 * d['three'])), (.08, 32, 7))
+
     def test_three(self):
         self.assertEqual(sorted((s[6], s[2]) for s in D['sites'] if s[6] is not None)[:3], [(-41, '의성'), (-40, '가조'), (-34, '안심')])
         self.assertEqual((S['의성'][7], S['가조'][7]), ([0, 12], [3, 30]))

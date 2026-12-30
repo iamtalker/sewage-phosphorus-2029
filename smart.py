@@ -56,6 +56,43 @@ def test(by, before=BEFORE, after=AFTER, n=20, tries=20000, item='u', since=2020
             'range': [pct(boot[int(tries * q)]) for q in (.025, .975)], 'p': round(p, 3), 'less': sum(c[k] < 0 for k in ours), 'pool': len(rest)}, g, c
 
 
+def doubt(by, tries=4000):
+    """결과를 본 뒤에 더한 시험들. 약점은 스스로 찾거나 다른 인공지능(ChatGPT)에게 물었다."""
+    rng = random.Random(1)
+    _, g, c = test(by, tries=1)
+    ours, rest = [k for k in SITES if k in c], [k for k in c if k not in SITES]
+    pct = lambda v: round(100 * (math.exp(v) - 1), 1)
+
+    def chance(v):
+        mean, others = statistics.mean(v[k] for k in SITES if k in v), [v[k] for k in v if k not in SITES]
+        n = sum(k in v for k in SITES)
+        return [n, pct(mean), round(sum(statistics.mean(rng.sample(others, n)) <= mean for _ in range(tries)) / tries, 3)]
+    # 1. 뽑힌 해의 바로 앞 두 해와 견준다. 17곳이 모두 들어간다
+    start = {}
+    for y in (2020, 2021, 2022):
+        x = compare(group(by, (y - 2, y - 1), AFTER))
+        start |= {k: x[k] for k in SITES if SITES[k] == y and k in x}
+        start |= {k: v for k, v in x.items() if k not in SITES} if y == 2021 else {}
+    # 2. 앞선 두 해 동안 바뀌던 흐름까지 비슷한 곳과 견준다
+    old, new = group(by, (2018, 2019), (2020, 2021)), group(by, (2020, 2021), AFTER)
+    trend = compare({k: (d, (*at, old[k][0] / .2), m) for k, (d, at, m) in new.items() if k in old})
+    # 3. 들어온 물의 양과 진하기가 바뀐 몫을 뺀다: 사업을 안 한 곳들에서 얻은 회귀 직선으로
+    mean = lambda k, ys, i: statistics.mean(by[y][k][i] for y in ys)
+    dq, db = ({k: math.log(mean(k, AFTER, i) / mean(k, BEFORE, i)) for k in g} for i in ('q', 'bod'))
+    mq, mb, mu = (statistics.mean(v[k] for k in rest) for v in (dq, db, c))
+    s = lambda u, v, mu_, mv: sum((u[k] - mu_) * (v[k] - mv) for k in rest)
+    qq, bb, qb, qc, bc = s(dq, dq, mq, mq), s(db, db, mb, mb), s(dq, db, mq, mb), s(dq, c, mq, mu), s(db, c, mb, mu)
+    det = qq * bb - qb * qb
+    kq, kb = (qc * bb - bc * qb) / det, (bc * qq - qc * qb) / det
+    water = {k: c[k] - kq * (dq[k] - mq) - kb * (db[k] - mb) for k in c}
+    kwh = {k: mean(k, BEFORE, 'kwh') for k in ours}
+    far = math.log(.7)
+    return {'뽑힌 해 앞 두 해': chance(start), '앞선 흐름까지': chance(trend), '물이 바뀐 몫을 뺌': chance(water),
+            'slope': [round(kq, 2), round(kb, 2)], 'water': {k[2]: round(pct(water[k])) for k in ours},
+            'weighted': pct(sum(kwh[k] * c[k] for k in ours) / sum(kwh.values())),
+            'three': round(sum(sum(c[k] <= far for k in rng.sample(rest, len(ours))) >= 3 for _ in range(tries)) / tries, 3)}
+
+
 def result():
     by = {y: read(y) for y in (2018, 2019, 2020, 2021, 2023, 2024, 2025)}
     for v in by.values():
@@ -69,7 +106,7 @@ def result():
     pct = lambda v: round(100 * (math.exp(v) - 1))
     return {'main': main, 'checks': {k: quick(*a) for k, a in checks.items()} | {f'비슷한 곳 {n}곳': quick(n=n) for n in (10, 40)} | {'2021년에 뽑힌 13곳만': quick(since=2021)},
             'all': quick((2020, 2021), AFTER, item='all'), 'tn': quick(item='tn_out'), 'tp': quick(item='tp_out'),
-            'far': [sum(c[k] <= far for k in SITES if k in c), sum(k in c for k in SITES), sum(v <= far for v in rest), len(rest)],
+            'doubt': doubt(by), 'far': [sum(c[k] <= far for k in SITES if k in c), sum(k in c for k in SITES), sum(v <= far for v in rest), len(rest)],
             'sites': [[*k[:2], by[2025][k]['name'], y, [round(by[z][k]['u'], 3) if k in by[z] else None for z in by], pct(g[k][0]) if k in g else None, pct(c[k]) if k in c else None,
                        [round(100 * by[z][k]['own'] / by[z][k]['toe']) for z in (2021, 2025)]] for k, y in SITES.items()], 'years': [*by]}
 

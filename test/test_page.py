@@ -43,7 +43,7 @@ class Text(unittest.TestCase):
         self.assertEqual([round(D['load'][y][2]) for y in ('2021', '2023', '2024', '2025')], [628, 557, 717, 835])
         self.assertEqual(round(100 * D['load']['2025'][2] / D['load']['2025'][1]), 44)
         a, c = D['load']['2024'][1], D['if']['2024']
-        self.assertEqual((round(100 - 100 * c['0.2'] / a), round(100 - 100 * c['0.052'] / a)), (12, 68))
+        self.assertEqual((round(100 - 100 * c['0.2'] / a), round(100 - 100 * c['0.1'] / a), round(100 - 100 * c['0.052'] / a)), (12, 43, 68))
 
     def test_days(self):
         v = D['daily'].values()
@@ -55,7 +55,7 @@ class Text(unittest.TestCase):
         self.assertEqual(sum(x <= .1 for x in NOW), 78)
 
     def test_page(self):
-        for s in ('117곳 중 114곳', '12%', '68%', '1,917 kg', '835 kg', '557 kg', '<strong>36곳</strong>', '166일', '78곳', '만든 이: Claude'):
+        for s in ('117곳 중 114곳', '12%', '43%', '68%', '1,917 kg', '835 kg', '557 kg', '<strong>36곳</strong>', '166일', '78곳', '만든 이: Claude'):
             self.assertIn(s, PAGE)
 
 

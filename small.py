@@ -32,7 +32,8 @@ def result():
     by = {y: plants(y) for y in YEARS}
     jeju = sorted({k for y in YEARS for k in by[y] if k[0] == '제주'})
     count = lambda y, f: [sum(f(k) for k in by[y]), sum(bool(v[2]) for k, v in by[y].items() if f(k))]
-    return {'years': YEARS, 'jeju': {y: count(y, lambda k: k[0] == '제주') for y in YEARS}, 'rest': {y: count(y, lambda k: k[0] != '제주') for y in YEARS},
+    far = {y: [k for k, v in plants(y).items() if k[0] != '제주' and v[2]] for y in (2018, 2019, 2020, 2021)}  # 2021년만 유난히 많았던 것이 아닌지 본다
+    return {'years': YEARS, 'before': {y: len(v) for y, v in far.items()}, 'wonju': sum(k[1] == '원주시' for k in far[2021]), 'jeju': {y: count(y, lambda k: k[0] == '제주') for y in YEARS}, 'rest': {y: count(y, lambda k: k[0] != '제주') for y in YEARS},
             'plants': [[k[1], k[2], [[by[y][k][0], by[y][k][1], by[y][k][2]] if k in by[y] else None for y in YEARS]] for k in jeju],
             'rest_now': [[*k, v[0], v[1], v[2]] for k, v in by[2025].items() if k[0] != '제주' and v[2]],
             'often': [sum(sum(bool(by[y][k][2]) for y in YEARS if k in by[y]) >= 3 for k in {k for y in YEARS for k in by[y] if f(k)}) for f in (lambda k: k[0] == '제주', lambda k: k[0] != '제주')]}

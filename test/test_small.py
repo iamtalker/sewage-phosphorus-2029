@@ -29,8 +29,11 @@ class Small(unittest.TestCase):
         self.assertEqual([round(med(y, n) + 1e-9, 1) for n in ('BOD', 'SS') for y in (2021, 2025)], [12.9, 9.0, 18.7, 14.7])
         self.assertEqual({p[1] for p in D['plants'] if p[2][-1] and p[2][-1][2] == ['T-P']} & {'신양리', '묵리'}, {'신양리', '묵리'})
 
+    def test_before(self):
+        self.assertEqual((D['before'], D['wonju']), ({'2018': 31, '2019': 19, '2020': 24, '2021': 39}, 17))
+
     def test_page(self):
-        for s in ('3,798곳', '제주 20곳', '25곳 중 20곳', '39곳이 2곳', '23곳이 20곳', '7곳에서 3곳', '18곳은 네 해 내내', '만든 이: Claude'):
+        for s in ('3,798곳', '제주 20곳', '25곳 중 20곳', '39곳이 2곳', '23곳이 20곳', '7곳에서 3곳', '18곳은 네 해 내내', '39곳 중 17곳', '19~31곳', '만든 이: Claude'):
             self.assertIn(s, PAGE)
 
     @unittest.skipUnless((ROOT / 'work/years/2025.raw').exists(), '원자료가 있어야 합니다')

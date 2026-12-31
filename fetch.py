@@ -25,7 +25,7 @@ def jobs():
     paths = json.loads(get('https://infuser.odcloud.kr/oas/docs?namespace=3073222/v1'))['paths']
     for k, v in paths.items():  # 공공하수처리시설 현황, 해마다 한 파일
         yield '3073222', k.split('/')[-1], WORK / 'years' / (re.search(r'_(\d{4})\d{4}$', v['get']['summary'])[1] + '.raw')
-    for pid in ('15088167', '15094255'):  # 대구, 구미의 일별 수질
+    for pid in ('15088167', '15094255', '15146054'):  # 대구, 구미의 일별 수질, 환경기초시설의 좌표
         page = get(f'{S}/data/{pid}/fileData.do').decode('utf-8', 'ignore')
         yield pid, re.search(r'publicDataDetailPk" value="([^"]+)', page)[1], WORK / f'{pid}.raw'
 

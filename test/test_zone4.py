@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
+import updown_all
 import zone4
 
 D = json.loads((ROOT / 'data/zone4.json').read_text(encoding='utf-8'))
@@ -60,12 +61,29 @@ class Zone4(unittest.TestCase):
 
     def test_updown_all(self):
         d = json.loads((ROOT / 'data/updown_all.json').read_text(encoding='utf-8'))
-        for n, diff, up in d['groups'].values():
+        for n, diff, up, _ in d['groups'].values():
             self.assertIn(f'<td>{n}</td><td>{up}</td><td>+{diff:.3f}</td>', PAGE)
-        self.assertEqual(sum(v[0] for k, v in d['groups'].items() if k != '없음'), len(d['pairs']))
-        self.assertEqual(sum(p[3] > .2 for p in d['pairs']), d['groups']['0.2초과'][0])
-        self.assertIn('차이 {}, 95% 범위 {}~{}'.format(*d['diff']), PAGE)
-        self.assertIn(f"{d['groups']['0.2초과'][0]}개뿐", README)
+        for k, (n, *_) in d['groups'].items():
+            if k != '없음':
+                self.assertEqual(n, sum(updown_all.group(p[4]) == k for p in d['pairs']))
+        self.assertIn(f"{len(d['pairs'])}개", PAGE)
+        for text in (PAGE, README):
+            self.assertIn('95% 범위 {}~{}'.format(*d['diff'][1:]), text)
+        self.assertIn('{}(범위 {}~{})'.format(*d['diff_big']), PAGE)
+        self.assertTrue(all(d[k][1] > 0 for k in ('diff', 'diff_big', 'diff_without_picked', 'diff_clean_above')))
+        self.assertTrue(d['nitrogen_big'][1] < 0 < d['nitrogen_big'][2])
+
+    def test_coordinates_and_between(self):
+        lat, lon = updown_all.degrees(200000, 500000)
+        self.assertAlmostEqual(lat, 38, delta=.01)
+        self.assertAlmostEqual(lon, 127, delta=.01)
+        lat, lon = updown_all.degrees(279109, 307829.6)  # 영동군 황간면
+        self.assertAlmostEqual(lat, 36.27, delta=.02)
+        self.assertAlmostEqual(lon, 127.88, delta=.02)
+        u, v = (37.0, 127.0), (37.1, 127.0)
+        self.assertTrue(updown_all.between((37.05, 127.01), u, v))
+        self.assertFalse(updown_all.between((37.2, 127.0), u, v))
+        self.assertEqual([updown_all.group(x) for x in (None, .1, .2, .201)], ['없음', '0.1이하', '0.1~0.2', '0.2초과'])
 
 
 if __name__ == '__main__':

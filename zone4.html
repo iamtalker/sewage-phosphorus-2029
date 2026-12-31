@@ -31,12 +31,13 @@ main{max-width:720px;margin:auto;padding:32px 18px 60px}h1{font-size:1.75rem;lin
 <p class="note">하천 총인(mg/L), 2021~2025년 해마다 평균의 평균. 나간 물은 2025년 값. 수원 황구지천, 오산 오산천, 안성 안성천, 용인 경안천.</p>
 <p>세 곳은 2016년부터 열 해 모두 아래가 높았습니다. 용인레스피아의 물은 아래쪽 하천물의 3분의 1쯤인데도 그렇지 않았습니다. 처리장에서 인을 잘 걸러 내면 하천도 그만큼 덜 나빠진다는 뜻으로 읽힙니다.</p>
 <p>다만 처리장이 전부는 아닙니다. 물의 양으로 어림하면 2025년에 높아진 몫 가운데 처리장 물로 설명되는 것은 수원이 6할, 오산이 4할쯤입니다. 나머지는 사이에 들어오는 다른 물길과 도시에서 온 것일 수 있습니다.</p>
-<h3>네 곳만 그런 것은 아닐까</h3>
-<p>손으로 고른 네 곳이라 규칙을 먼저 정해 전국에서 다시 보았습니다. 이름의 번호가 이어지는 하천 지점 두 곳을 짝지어, 그 사이에 있는 처리장이 내보내는 물의 총인으로 나누었습니다.</p>
+<h3>전국에서도 그럴까</h3>
+<p>네 곳은 손으로 고른 곳이라, 규칙을 먼저 정해 전국에서 다시 보았습니다. 이름의 번호가 이어지는 하천 지점 두 곳을 짝지어, 그 사이에 있는 처리장이 내보내는 물의 총인으로 나누었습니다. 처리장이 있는 짝은 107개입니다.</p>
 <div class="wide"><table><thead><tr><th>사이의 처리장이 내보내는 총인</th><th>짝</th><th>아래가 높은 짝</th><th>위와 아래의 차이</th></tr></thead><tbody>
-<tr><td>0.2 초과</td><td>6</td><td>6</td><td>+0.048</td></tr><tr><td>0.1~0.2</td><td>20</td><td>14</td><td>+0.010</td></tr><tr><td>0.1 이하</td><td>21</td><td>13</td><td>+0.002</td></tr><tr><td>처리장 없음</td><td>335</td><td>216</td><td>+0.005</td></tr></tbody></table></div>
+<tr><td>0.2 초과</td><td>19</td><td>16</td><td>+0.041</td></tr><tr><td>0.1~0.2</td><td>33</td><td>21</td><td>+0.008</td></tr><tr><td>0.1 이하</td><td>55</td><td>37</td><td>+0.005</td></tr><tr><td>처리장 없음</td><td>275</td><td>172</td><td>+0.003</td></tr></tbody></table></div>
 <p class="note">차이는 2021~2025년 평균 총인(mg/L)의 가운데값입니다.</p>
-<p>방향은 같습니다. 총인이 0.1 이하인 물을 내보내는 처리장의 아래는 처리장이 없는 곳과 비슷했습니다. 하지만 <strong>0.2를 넘는 짝이 6개뿐이라 얼마나 높아지는지는 잘 모릅니다</strong>(두 묶음의 차이 0.046, 95% 범위 0.014~0.243). 물의 양까지 맞추면 우연과 가르기 어려워집니다.</p>
+<p><strong>총인을 0.1 이하로 낮춰 내보내는 처리장의 아래는 처리장이 없는 곳과 비슷했습니다.</strong> 0.2를 넘게 내보내는 곳의 아래는 그보다 0.036 더 높아졌습니다(95% 범위 0.021~0.066). 앞의 네 곳을 빼도 0.036입니다.</p>
+<p>하루 3만 톤 넘게 내보내는 큰 처리장끼리만 견주어도 0.042(범위 0.027~0.074) 차이가 났습니다. 이때 총질소에서는 뚜렷한 차이가 없었습니다. 물의 양이 아니라 인을 얼마나 거르는지가 다르다는 쪽에 힘을 싣는 결과입니다.</p>
 <h2>Ⅳ지역 처리장 찾기</h2>
 <p><label for="q">지역이나 처리장 이름<br></label><input id="q" type="search" placeholder="예: 천안, 수원, 인천" autocomplete="off" style="font:inherit;padding:8px 10px;width:100%;max-width:320px"></p>
 <div class="wide"><table><thead><tr><th>처리장</th><th>총인(mg/L)</th><th>하루 물(톤)</th><th>하루 인(kg)</th></tr></thead><tbody id="list"></tbody></table></div>
@@ -48,10 +49,10 @@ main{max-width:720px;margin:auto;padding:32px 18px 60px}h1{font-size:1.75rem;lin
 <ul><li>연평균 농도에 물의 양을 곱한 어림값입니다.</li>
 <li>처리한 물이 어느 물길로 나가는지는 하나하나 확인하지 않았습니다. 열 시군의 처리장 가운데 평택 포승처럼 바다 가까이 있는 곳도 있습니다.</li>
 <li>위와 아래의 비교는 지도를 보며 고른 네 곳뿐이고, 사이에 다른 물길이 들어오는 것을 나누지 못했습니다. 하천은 한 달에 한 번 잰 값입니다. 천안은 <a href="https://newsseoul.co.kr/news/view/1065576022766435">처리한 물을 위쪽 도심 하천으로 올려보내기도 해서</a> 위와 아래를 나눌 수 없어 뺐습니다. 안성은 하천의 물 양을 재지 않아 몫을 셈하지 못했습니다.</li>
-<li>전국 비교의 처리장 위치는 <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>에서 찾았고, 큰 처리장 286곳 가운데 98곳만 찾았습니다. 그래서 '처리장 없음'에도 처리장이 있는 짝이 섞였을 수 있습니다. 두 지점 사이에 있어도 물은 다른 물길로 나가는 곳이 섞였을 수 있습니다.</li>
+<li>전국 비교에서는 하루 5천 톤 넘게 내보내는 처리장 286곳 가운데 44곳의 위치를 찾지 못해, '처리장 없음'에도 처리장이 있는 짝이 섞였을 수 있습니다. 두 지점 사이에 있어도 물은 다른 물길로 나가는 곳이 있을 수 있습니다. 같은 때를 견준 것이라 원인을 증명하지는 않습니다.</li>
 <li>열 시군은 총인이 나쁜 하천 가까이에 새 기준 대상이 없는 곳을 찾다가 고른 것입니다. 그러니 39%라는 비율은 일부러 나쁜 곳을 고른 값이고, 다른 Ⅳ지역을 대표하지 않습니다.</li>
 <li>지역 구분은 공단 자료에 적힌 대로입니다. 2022년은 파일이 2021년 것과 똑같아 뺐습니다.</li></ul>
-<p class="note">자료: 한국환경공단 <a href="https://www.data.go.kr/data/3073222/fileData.do">공공하수처리시설 현황</a>, <a href="https://www.data.go.kr/data/15111319/fileData.do">물환경 수질측정망</a>. 기준: <a href="https://www.law.go.kr/법령/하수도법시행규칙">하수도법 시행규칙</a> 별표 1, 환경정책기본법 시행령 별표 1. <a href="./">새 기준을 받는 117곳 보기</a> · <a href="https://github.com/iamtalker/sewage-phosphorus-2029">코드와 계산</a> · <a href="https://github.com/iamtalker/sewage-phosphorus-2029/issues">틀린 곳 알려 주기</a> · <a href="https://iamtalker.github.io/earth-recovery/">다른 환경 자료</a></p>
+<p class="note">자료: 한국환경공단 <a href="https://www.data.go.kr/data/3073222/fileData.do">공공하수처리시설 현황</a>, <a href="https://www.data.go.kr/data/15111319/fileData.do">물환경 수질측정망</a>, <a href="https://www.data.go.kr/data/15146054/fileData.do">환경기초시설정보</a>, 일부 위치 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. 기준: <a href="https://www.law.go.kr/법령/하수도법시행규칙">하수도법 시행규칙</a> 별표 1, 환경정책기본법 시행령 별표 1. <a href="./">새 기준을 받는 117곳 보기</a> · <a href="https://github.com/iamtalker/sewage-phosphorus-2029">코드와 계산</a> · <a href="https://github.com/iamtalker/sewage-phosphorus-2029/issues">틀린 곳 알려 주기</a> · <a href="https://iamtalker.github.io/earth-recovery/">다른 환경 자료</a></p>
 </main><script>
 fetch('data/zone4.json').then(r=>r.json()).then(d=>{
 const $=i=>document.getElementById(i),f=n=>Math.round(n).toLocaleString('ko'),Y=d.years[2025],M=Y.zone4[1];

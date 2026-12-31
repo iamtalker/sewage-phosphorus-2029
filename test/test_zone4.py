@@ -58,6 +58,15 @@ class Zone4(unittest.TestCase):
             self.assertIn(f"{name} {round(o['share'] * (o['tp'] - a) / (b - a) * 10)}할", PAGE)
         self.assertAlmostEqual(d[3]['share'], 1 / 3, delta=.03)
 
+    def test_updown_all(self):
+        d = json.loads((ROOT / 'data/updown_all.json').read_text(encoding='utf-8'))
+        for n, diff, up in d['groups'].values():
+            self.assertIn(f'<td>{n}</td><td>{up}</td><td>+{diff:.3f}</td>', PAGE)
+        self.assertEqual(sum(v[0] for k, v in d['groups'].items() if k != '없음'), len(d['pairs']))
+        self.assertEqual(sum(p[3] > .2 for p in d['pairs']), d['groups']['0.2초과'][0])
+        self.assertIn('차이 {}, 95% 범위 {}~{}'.format(*d['diff']), PAGE)
+        self.assertIn(f"{d['groups']['0.2초과'][0]}개뿐", README)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -43,6 +43,21 @@ class Zone4(unittest.TestCase):
             self.assertIn(s, PAGE)
         self.assertTrue(all(v['zone4'][1] > 1.7 * v['target'][1] for v in D['years'].values()))
 
+    def test_updown(self):
+        d = json.loads((ROOT / 'data/updown.json').read_text(encoding='utf-8'))
+        for o in d:
+            rise = [b > a for a, b in o['years'].values()]
+            self.assertEqual(len(rise), 10)
+            self.assertEqual(all(rise), o['zone'] == 'Ⅳ')
+            a, b = (sum(o['years'][str(y)][i] for y in range(2021, 2026)) / 5 for i in (0, 1))
+            self.assertEqual(b > a + .01, o['zone'] == 'Ⅳ')
+            for s in (f'<td>{a:.3f}</td>', f'{b:.3f}', f"<td>{o['months'][0]}/{o['months'][1]}</td>", f"나간 물 {o['tp']:.3f}"):
+                self.assertIn(s, PAGE)
+        for o, name in zip(d[:2], ('수원이', '오산이')):
+            a, b = o['years']['2025']
+            self.assertIn(f"{name} {round(o['share'] * (o['tp'] - a) / (b - a) * 10)}할", PAGE)
+        self.assertAlmostEqual(d[3]['share'], 1 / 3, delta=.03)
+
 
 if __name__ == '__main__':
     unittest.main()

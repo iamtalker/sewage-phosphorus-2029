@@ -40,7 +40,8 @@ class Text(unittest.TestCase):
         for y in ('2024', '2025'):
             for v in (D['load'][y][1], *D['if'][y].values()):
                 self.assertIn(f'{v:,.0f} kg', README)
-        self.assertEqual([round(D['load'][y][2]) for y in ('2021', '2023', '2024', '2025')], [628, 557, 717, 835])
+        self.assertEqual([round(D['load'][y][2]) for y in ('2020', '2021', '2023', '2024', '2025')], [649, 628, 557, 717, 835])
+        self.assertIn('2020년 649, 2021년 628, 2023년 557, 2024년 717, 2025년 835 kg', PAGE)
         self.assertEqual(round(100 * D['load']['2025'][2] / D['load']['2025'][1]), 44)
         a, c = D['load']['2024'][1], D['if']['2024']
         self.assertEqual((round(100 - 100 * c['0.2'] / a), round(100 - 100 * c['0.1'] / a), round(100 - 100 * c['0.052'] / a)), (12, 43, 68))
@@ -55,7 +56,7 @@ class Text(unittest.TestCase):
         self.assertEqual(sum(x <= .1 for x in NOW), 78)
 
     def test_page(self):
-        for s in ('117곳 중 114곳', '12%', '43%', '68%', '1,917 kg', '835 kg', '557 kg', '<strong>36곳</strong>', '166일', '78곳', '만든 이: Claude'):
+        for s in ('117곳 중 114곳', '12%', '43%', '68%', '1,917 kg', '835 kg', '<strong>36곳</strong>', '166일', '78곳', '만든 이: Claude'):
             self.assertIn(s, PAGE)
 
 

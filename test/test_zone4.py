@@ -73,6 +73,17 @@ class Zone4(unittest.TestCase):
         self.assertTrue(all(d[k][1] > 0 for k in ('diff', 'diff_big', 'diff_without_picked', 'diff_clean_above')))
         self.assertTrue(d['nitrogen_big'][1] < 0 < d['nitrogen_big'][2])
 
+    def test_within(self):
+        d = json.loads((ROOT / 'data/within.json').read_text(encoding='utf-8'))
+        self.assertEqual(d['n'], len(d['pairs']))
+        self.assertLess(d['slope'][1], 0)
+        self.assertGreater(d['slope'][2], 0)
+        i = d['cols'].index('dx')
+        self.assertEqual(sum(abs(p[i]) > .05 for p in d['pairs']), 26)
+        for text in (PAGE, README):
+            self.assertIn(f"{d['n']}짝", text)
+            self.assertIn('기울기 {}, 95% 범위 {}~{}'.format(*d['slope']), text)
+
     def test_coordinates_and_between(self):
         lat, lon = updown_all.degrees(200000, 500000)
         self.assertAlmostEqual(lat, 38, delta=.01)

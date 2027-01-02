@@ -56,7 +56,7 @@ class Text(unittest.TestCase):
         self.assertEqual(sum(x <= .1 for x in NOW), 78)
 
     def test_page(self):
-        for s in ('117곳 중 114곳', '12%', '43%', '68%', '1,917 kg', '835 kg', '<strong>36곳</strong>', '166일', '78곳', '만든 이: Claude'):
+        for s in ('117곳 중 114곳', '12%', '43%', '68%', '1,917 kg', '835 kg', '<strong>36곳</strong>', '166일', '78곳', '만든 이: Claude', '24시간 평균값이 한 번이라도', '1차 300만 원, 2차 400만 원, 3차부터 500만 원'):
             self.assertIn(s, PAGE)
 
 
